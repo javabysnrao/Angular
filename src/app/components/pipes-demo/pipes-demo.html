@@ -1,0 +1,20 @@
+<h3 class="text-center">Pipes Demo</h3>
+<div class="border border-2 m-2 p-2 ">
+    <div>Uppercase ,LowerCase, TitleCase</div>
+    <div>User Name without Pipe: {{username}}</div>
+    <div>User Name Pipe: {{username | uppercase}}</div>
+</div>
+<div class="border border-2 m-2 p-2 ">
+    <div>Currency</div>
+    <div>{{price}}</div>
+    <div>{{price | currency}}</div>
+    <div>{{price | currency:'INR'}}</div>
+    <div>{{price | currency:'&euro;'}}</div>
+</div>
+<div class="border border-2 m-2 p-2 ">
+    <div>Date</div>
+    <div>{{dateobj}}</div>
+    <div>{{dateobj | date}}</div>
+    <div>{{dateobj | date: 'shortDate'}}</div>
+    
+</div>

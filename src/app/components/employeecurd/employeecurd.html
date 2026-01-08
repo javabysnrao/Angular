@@ -1,0 +1,48 @@
+<div class="container">
+    <div class="row mt-5">
+        <table class="table table-striped">
+            <tbody>
+               <tr><td>Id</td><td>Name</td><td>Salary</td><td>Age</td><td>Actions</td></tr>
+                @for(emp of emparray; track $index){
+                    <tr><td>{{emp.id}}</td><td>{{emp.employee_name}}</td><td>{{emp.employee_salary}}</td><td>{{emp.employee_age}}</td>
+                    <td>
+                    <fa-icon [icon]="faEye" (click)="view(emp.id)" ></fa-icon>    
+                    <fa-icon [icon]="faEdit" (click)="edit(emp.id)"></fa-icon>
+                    <fa-icon [icon]="faTrash" (click)="delete(emp.id)"></fa-icon>
+                    </td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <button class="btn btn-primary" (click)="addEmployee()">Add Employee</button>
+    </div>
+  <div  [hidden]="!flag">
+    <div>
+      <div>
+        <form (ngSubmit)="onSubmit()">
+            <div class="mb-6">
+            <label for="message-text" class="col-form-label" >Id</label>
+             <input type="text" class="form-control form-control-sm" name="id" [(ngModel)]="emp.id">
+          </div>
+          <div class="mb-6">
+            <label for="recipient-name" class="col-form-label">Name</label>
+            <input type="text" class="form-control form-control-sm" name="employee_name" [(ngModel)]="emp.employee_name">
+          </div>
+          <div class="mb-6">
+            <label for="message-text" class="col-form-label">Salary</label>
+             <input type="text" class="form-control form-control-sm" name="employee_salary" [(ngModel)]="emp.employee_salary">
+          </div>
+          <div class="mb-6">
+            <label for="message-text" class="col-form-label">Age</label>
+             <input type="text" class="form-control form-control-sm" name="employee_age" [(ngModel)]="emp.employee_age">
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Add</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,41 @@
+<h2 class="text-center">Product List</h2>
+<div class="container">
+    <div class="row">
+    <div class="col-sm-5 offset-3">
+      <input type="search" class="form-control" placeholder="Search..."  (keyup)="searchProduct($event)">
+    </div>
+    <div class="col-sm-4">
+      <button class="btn btn-primary" (click)="productAsc()">Price Asc</button>
+      <button class="btn btn-danger mx-1" (click)="productDesc()">Price Desc</button>
+    </div>
+    <div class="row mt-3">
+       @for(p of myProductsArray | paginate: { itemsPerPage: 4, currentPage: p}; track $index){
+        <div class="col-sm-3">
+          <div class="card" style="width: 18rem;">
+          <img src="{{p.image}}" class="card-img-top" alt="..." height="200px">
+            <div class="card-body text-center" appZoominZoomout>
+                <h5 class="card-title">{{p.category}}</h5>
+                <p class="card-text">{{p.title}}</p>
+                <p class="card-text text-truncate">{{p.description}}</p>
+                <p class="card-text">
+                    <fa-icon [icon]="faRupee"></fa-icon>
+                    {{p.price}}
+                </p>
+                <p class="card-text">
+                    {{p.rating.rate}}
+                    <fa-icon [icon]="faStar"></fa-icon>
+                </p>
+                <a href="#" class="btn btn-primary">Details</a>
+            </div>
+            </div>
+       </div>
+    }
+    </div>
+    <div class="row mt-3">
+        <div class="col-sm-4 offset-4">
+           <pagination-controls (pageChange)="p = $event"></pagination-controls>
+        </div>
+    </div>
+    <div><button class="btn btn-primary mt-2" (click)="openSwetAlert()">SwetAlert</button>
+    <button class="btn btn-primary" (click)="openSnackBar()">SnackBar</button></div>
+</div>

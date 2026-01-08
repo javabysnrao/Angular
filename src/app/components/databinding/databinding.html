@@ -1,0 +1,43 @@
+<h3 style="text-align: center;">Data Binding</h3>
+<div class="border">
+    <p [hidden]="flag">Hello , Everyone Good Morning</p>
+    <button on-click="hideOrShow()">{{flag ? 'Show' : 'Hide'}}</button>
+</div>
+
+<div class="border border-2 p-2">
+    <textarea maxlength="100" [(ngModel)]="message"></textarea>
+    Remaining Characters : {{100 - message.length}}
+</div>
+
+<div class="border border-2 p-2">
+    <select [(ngModel)]="selectedState">
+        <option>Karnataka</option>
+        <option>Tamilnadu</option>
+        <option>Telengana</option>
+        <option>Andhrapradesh</option>
+    </select>
+    <h5>Selected State : {{selectedState}}</h5>
+</div>
+
+<div class="border border-2 p-2">
+   <input type="{{flag ? 'text' : 'password'}}">
+   <button on-click="hideOrShow()">{{!flag ? 'Show' : 'Hide'}}</button>
+</div>
+
+<div class="border border-2 p-2">
+   Counter : {{counter}}
+   <div><button class="btn btn-primary" (click)="increment()">Increment</button>
+   <button class="btn btn-danger" (click)="decrement()">Decrement</button>
+   <button class="btn btn-secondary" (click)="reset()">Rest</button></div>
+</div>
+
+<div class="border border-2 p-2">
+   <div><input type="text" [(ngModel)]="value1"><input type="text" [(ngModel)]="value2">
+    <select  (change)="onChange($event)">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+   </select></div>
+   Result:{{result}}
+   
+</div>

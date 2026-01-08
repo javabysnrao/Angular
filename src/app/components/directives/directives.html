@@ -1,0 +1,120 @@
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>If-Else</div>
+    <input type="text" [(ngModel)]="num">
+    @if(num%2==0) {
+    <div>{{num}} is even</div>
+    }
+    @else {
+    <div>{{num}} is odd</div>
+    }
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>For Loop</div>
+    <ol>
+        @for(country of country_list; track $index){
+        <li>{{country}}</li>
+        }
+    </ol>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>For Loop</div>
+    <select>
+        @for(country of country_list; track $index){
+        <option>{{country}}</option>
+        }
+    </select>
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Employee List</div>
+    <table class="table table-striped">
+        <tbody>
+            <tr>
+                <td>Id</td>
+                <td>Name</td>
+                <td>Salary</td>
+                <td>Gender</td>
+            </tr>
+            @for(emp of employees; track $index){
+            <tr>
+                <td>{{emp.eId}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.sal}}</td>
+                <td>{{emp.gender}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Switch Case</div>
+    @switch(num) {
+    @case(1) {
+    <h3>Monday</h3>
+    }@case(2) {
+    <h3>Tuesday</h3>
+    }@case(3) {
+    <h3>Wednesday</h3>
+    }@case(4) {
+    <h3>Thursday</h3>
+    }@case(4) {
+    <h3>Friday</h3>
+    }@case(5) {
+    <h3>Saturday</h3>
+    }
+    @default {
+    <h3>Invalid</h3>
+    }
+    }
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Tasks Assignment-1</div>
+    <ol>
+        @for(tsk of tasks; track $index){
+        <li [style.text-decoration]="tsk.completed?'line-through' : '' "><input type="checkbox"
+                [(ngModel)]="tsk.completed">{{tsk.title}} {{tsk.completed}}</li>
+        }
+    </ol>
+    <select (change)="filterTasks(status.value)" #status>
+        <option value="all">all</option>
+        <option value="completed">completed</option>
+        <option value="pending">pending</option>
+    </select>
+    <table>
+        <tbody>
+            <tr>
+                <td>title</td>
+                <td>priority</td>
+                <td>completed</td>
+                <td>status</td>
+                <td>createdDate</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+    <div>Tasks Assignment-2</div>
+    <div class="row">
+        @for(product of products; track $index){
+        <div class="card" style="width: 18rem;">
+            <img src="{{product.image}}" class="card-img-top" alt="..."height=150px>
+            <div class="card-body">
+                <p class="card-text text-truncate">{{product.description}}</p>
+            </div>
+        </div>
+        }
+    </div>
+   
+    <br><br>
+    Product Categories :
+    <select (change)="categorySelected()">
+        @for(p of products; track $index){
+        <option>{{p.category}}</option>
+        }
+    </select>
+</div>
+<div class="border border-2 rounded-2 p-2 m-2">
+        <h3>Custom Directive::(character Only / No special character allowed)</h3>
+        <input appNospecialchar />
+</div>

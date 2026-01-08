@@ -11,8 +11,8 @@ import { Footer } from './components/footer/footer';
   imports: [
     Navbar,
     Body,
-    Carousel,
-    Categories,
+    //Carousel,
+    //Categories,
     Footer
   ],
   templateUrl: './app.html',
