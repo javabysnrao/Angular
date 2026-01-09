@@ -16,5 +16,55 @@
     <div>{{dateobj}}</div>
     <div>{{dateobj | date}}</div>
     <div>{{dateobj | date: 'shortDate'}}</div>
-    
+</div>
+
+<div class="border border-2 m-2 p-2 ">
+    <div>Json Pipe</div>
+    <div>{{user}}</div>
+    <div>{{user | json}}</div>
+</div>
+<div class="border border-2 m-2 p-2 ">
+    <div>Key-Value Pipe</div>
+    <div>{{user}}</div>
+    @for(entry of user | keyvalue : keepOriginalOrder;track $index){
+        <div>{{entry.key}} -  {{entry.value}}</div>
+    }
+</div>
+
+<div class="border border-2 m-2 p-2 ">
+    <div>Slice Pipe</div>
+    <div>{{array}}</div>
+    <div>{{array | slice:3}}</div>
+    <div>{{array | slice:1-4}}</div>
+</div>
+
+<div class="border border-2 m-2 p-2 ">
+    <div>Custome Pipe Remaining </div>
+    <textarea [(ngModel)]="msg1" maxlength="100"></textarea>
+    <div>Remaining: {{msg1 | remaining}}</div>
+    <textarea [(ngModel)]="msg2" maxlength="200"></textarea>
+    <div>Remaining: {{msg2 | remaining : 200}}</div>
+</div>
+
+<div class="border border-2 m-2 p-2 ">
+    <div>Ordinal Pipe </div>
+     <input type="text"  [(ngModel)]="num">
+     Ordinal : {{num | ordinal}}
+</div>
+
+<div class="border border-2 m-2 p-2 ">
+    <h3>Impure Pipe </h3>
+    <b>{{numArray | numsorting}}</b>
+</div>
+ <div class="border border-2 m-2 p-2 ">
+    <h3>Employee List</h3>
+    <table class="table table-striped">
+        <tbody>
+            <tr><td><input type="search" [(ngModel)]="searchtext" name="employeeSearch"></td></tr>
+            <tr><td>Id</td><td>Name</td><td>Salary</td><td>Age</td></tr>
+            @for(e of employeeObjs | employeesearch : searchtext; track e.id){
+              <tr><td>{{e.id}}</td><td>{{e.employee_name}}</td><td>{{e.employee_salary}}</td><td>{{e.employee_age}}</td></tr>
+            }
+        </tbody>
+    </table>   
 </div>

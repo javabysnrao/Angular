@@ -26,7 +26,7 @@ export class Employeecurd {
     alert(id);
   }
   view(id: any) {
-
+    
   }
   delete(id: any) {
     const index = this.emparray.findIndex((e: any) => e.id === id);
@@ -38,7 +38,7 @@ export class Employeecurd {
   addEmployee(){
     this.flag =true;
   }
-  onSubmit(){
+  addNewEmployee(){
     this.emparray.push(this.emp);
     
   }

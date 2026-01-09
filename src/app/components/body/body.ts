@@ -12,8 +12,8 @@ import { PipesDemo } from '../pipes-demo/pipes-demo';
    // Directives
     //ProductList
    //UserList
-   Employeecurd
-  //PipesDemo
+  // Employeecurd
+  PipesDemo
   ],
   templateUrl: './body.html',
   styleUrl: './body.css',

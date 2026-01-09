@@ -6,7 +6,7 @@
                 @for(emp of emparray; track $index){
                     <tr><td>{{emp.id}}</td><td>{{emp.employee_name}}</td><td>{{emp.employee_salary}}</td><td>{{emp.employee_age}}</td>
                     <td>
-                    <fa-icon [icon]="faEye" (click)="view(emp.id)" ></fa-icon>    
+                    <button type="button" (click)="view(emp.id)"><fa-icon [icon]="faEye"></fa-icon> </button>   
                     <fa-icon [icon]="faEdit" (click)="edit(emp.id)"></fa-icon>
                     <fa-icon [icon]="faTrash" (click)="delete(emp.id)"></fa-icon>
                     </td></tr>
@@ -20,7 +20,7 @@
   <div  [hidden]="!flag">
     <div>
       <div>
-        <form (ngSubmit)="onSubmit()">
+        <form (ngSubmit)="addNewEmployee()">
             <div class="mb-6">
             <label for="message-text" class="col-form-label" >Id</label>
              <input type="text" class="form-control form-control-sm" name="id" [(ngModel)]="emp.id">
